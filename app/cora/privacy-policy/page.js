@@ -186,10 +186,15 @@ export default function CoraPrivacyPolicy() {
             Firebase AI and <strong>Firebase App Check</strong> remain in use. App Check may request
             app and device verification material through Apple App Attest or DeviceCheck. Google
             and Apple process verification tokens, attestation material, and technical request
-            metadata to protect access and prevent abuse. Firebase also documents SDK and app-version
-            metadata used to operate and improve its services. These security and service operations
-            are separate from the optional usage analytics disabled in this release; their provider
-            terms govern processing and retention.
+            metadata to protect access and prevent abuse. Firebase AI Logic and App Check may also
+            process SDK and Swift versions, model names, app identifiers and versions, and platform,
+            device-model and OS metadata for service operation, diagnostics, and SDK adoption metrics.
+            These provider diagnostics remain separate from the optional analytics disabled in this
+            release. Firebase states that its user-agent data is not linked to a user or device
+            identifier; provider terms govern processing and retention. See{" "}
+            <a href="https://firebase.google.com/docs/ios/app-store-data-collection" target="_blank" rel="noopener noreferrer" className="text-rose-600 underline underline-offset-2">
+              Firebase&apos;s SDK data disclosures
+            </a>.
           </p>
 
           {/* 6 */}
