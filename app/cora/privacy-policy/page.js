@@ -1,5 +1,5 @@
 // app/cora/privacy-policy/page.js
-// Cora — version 1.2.8 privacy notice prepared for owner review.
+// Cora — privacy notice for live 1.2.7 and upcoming 1.2.8, prepared for owner review.
 
 export const metadata = {
   title: "Privacy Policy | Cora",
@@ -34,7 +34,7 @@ export default function CoraPrivacyPolicy() {
             Cora: AI Calorie &amp; Food Log
           </p>
           <p className="mt-1 text-sm text-gray-400">
-            Version 1.2.8 review draft · Prepared November 30, 2026 · Pelvi Health, LLC
+            Versions 1.2.7 and 1.2.8 review draft · Prepared November 30, 2026 · Pelvi Health, LLC
           </p>
         </div>
 
@@ -42,17 +42,20 @@ export default function CoraPrivacyPolicy() {
         <div className="prose prose-gray prose-lg max-w-none [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:text-gray-900 [&_p]:text-gray-600 [&_p]:leading-relaxed [&_li]:text-gray-600 [&_ul]:pl-5 [&_ul]:list-disc">
 
           <p className="rounded-xl bg-amber-50 px-5 py-4 !text-amber-900 font-medium border border-amber-100">
-            <strong>Review draft for version 1.2.8:</strong> This notice describes the native Cora iOS
-            app release being prepared for review. Its effective date is pending owner approval.
-            Statements about disabled analytics and removed SDKs apply to version 1.2.8; they do not
-            describe version 1.2.7 or earlier installations.
+            <strong>Review draft for versions 1.2.7 and 1.2.8:</strong> This notice covers the
+            currently distributed version 1.2.7 and the upcoming version 1.2.8 of the native Cora app.
+            Its effective date is pending owner approval. The broader AI inputs described below
+            exist in both versions. Fresh AI permission and the removal of optional analytics and
+            advertising SDKs apply only to version 1.2.8; they do not change older installations.
           </p>
           <p className="rounded-xl bg-emerald-50 px-5 py-4 !text-emerald-800 font-medium border border-emerald-100">
             <strong>Summary:</strong> Cora keeps tracking records on your device and can sync them
             through your private iCloud database. Optional AI features send selected photos, text,
             and, for the coach, relevant profile and tracking records to Google Gemini through
-            Firebase AI Logic. Barcode lookups use Open Food Facts. App and device verification
-            uses Firebase App Check and Apple attestation services.
+            Firebase AI Logic. Barcode lookups use Open Food Facts. Version 1.2.7 also initializes
+            analytics and attribution services described in section 5. Version 1.2.8 removes those
+            optional SDKs and adds app and device verification through Firebase App Check and Apple
+            attestation services.
           </p>
 
           {/* 1 */}
@@ -96,16 +99,23 @@ export default function CoraPrivacyPolicy() {
           </p>
 
           {/* 3 */}
-          <h2>3. Optional AI Features &amp; Data Sharing</h2>
+          <h2>3. AI Features, Data Sharing &amp; Version-Specific Choices</h2>
           <p className="rounded-xl bg-amber-50 px-5 py-4 !text-amber-900 font-medium border border-amber-100">
             <strong>Your choice:</strong> Version 1.2.8 asks for permission before AI content is
             sent. The updated permission replaces earlier photo-only consent. Manual logging
             works without agreeing to AI sharing.
           </p>
           <p>
-            The following six AI features use <strong>Google Gemini</strong> through
+            <strong>Version 1.2.7 uses older controls:</strong> Its food scanner has a photo-analysis
+            permission prompt, but that prompt does not describe all the profile and tracking
+            information used by the coach. Other AI entry points do not use the updated permission
+            gate. Food search can send text as you type. Declining the old scanner prompt is not a
+            general switch that disables all AI features or the analytics described in section 5.
+          </p>
+          <p>
+            Both reviewed versions contain the following six request paths using <strong>Google Gemini</strong> through
             <strong> Firebase AI Logic and the Agent Platform Gemini API</strong> (formerly Vertex AI).
-            This release is configured to use the Gemini 3.1 Flash-Lite model:
+            Both are configured to use the Gemini 3.1 Flash-Lite model:
           </p>
           <ul>
             <li><strong>Food photo analysis:</strong> Your selected photo and analysis instructions are sent to estimate foods, portions, calories, and nutrients.</li>
@@ -116,10 +126,12 @@ export default function CoraPrivacyPolicy() {
             <li><strong>Recipe details:</strong> A meal&apos;s name, calorie estimate, and language instructions are sent to generate ingredients and preparation steps.</li>
           </ul>
           <p>
-            Requests are sent over encrypted connections. You can turn <strong>AI Data Sharing</strong>
-            {" "}off in Cora&apos;s Settings. This stops future AI content requests until you agree again;
-            it does not recall information already sent. General app and device security checks are
-            described in section 5.
+            Requests are sent over encrypted connections. In <strong>version 1.2.8</strong>, you can
+            turn <strong>AI Data Sharing</strong> off in Cora&apos;s Settings. This stops future AI
+            content requests until you agree again; it does not recall information already sent.
+            This Settings control and the fresh permission gate are changes in 1.2.8, not controls
+            available in 1.2.7. You can avoid AI content requests by using manual logging. General
+            app and device security checks are described in section 5.
           </p>
           <p>
             <strong>Provider retention:</strong> Firebase AI Logic states that the proxy itself does
@@ -129,7 +141,7 @@ export default function CoraPrivacyPolicy() {
             is separate from your AI-sharing choice in Cora and does not mean data is never retained.
           </p>
           <p>
-            Caching is enabled in the project configuration reviewed for this release. The configured
+            Caching is enabled in the Google Cloud project configuration reviewed for this notice. The configured
             model supports implicit in-memory caching; Google documents retention of applicable
             cached data for up to 24 hours, subject to model and request limits. Under Google&apos;s
             standard abuse-monitoring rules for models covered by that policy, suspicious flagged
@@ -175,7 +187,41 @@ export default function CoraPrivacyPolicy() {
           </p>
 
           {/* 5 */}
-          <h2>5. Optional Telemetry &amp; Security</h2>
+          <h2>5. Analytics, Attribution &amp; Security by Version</h2>
+          <p>
+            <strong>Version 1.2.7 initializes optional analytics and attribution SDKs.</strong>
+            {" "}The app&apos;s identification and event code is enabled by default. The updated
+            AI-sharing control described in section 3 is a separate change in 1.2.8.
+          </p>
+          <ul>
+            <li><strong>Google Analytics for Firebase and Microsoft Clarity:</strong> Cora creates a persistent assigned analytics ID and passes the same ID to both services. It also sets gender and an age-range property in Firebase Analytics, reports the onboarding-completion event, and supplies screen labels and event tags to Clarity. This ID can associate activity across sessions.</li>
+            <li><strong>Meta/Facebook:</strong> The app initializes the SDK for app events and attribution, with automatic app-event logging enabled. Its Meta advertiser-ID collection flag is disabled; that flag does not control other SDKs or establish that all attribution processing is disabled.</li>
+            <li><strong>TikTok Business:</strong> The app initializes the Business SDK for app-event and attribution functionality using its configured defaults. The information a provider processes can depend on device permissions, provider settings, and the features used.</li>
+          </ul>
+          <p>
+            These providers may also process technical app, device, and network information and
+            diagnostics under their terms. For example, the providers&apos; documentation describes
+            IP-derived general location and device or installation identifiers. The app&apos;s
+            initialization of a provider does not mean every supported data field is sent on every
+            request. Microsoft Clarity&apos;s capture and masking settings can affect which displayed
+            content is included; this notice does not promise that all recorded sessions are anonymous
+            or that every displayed health-related field is excluded.
+          </p>
+          <p>
+            Provider information:{" "}
+            <a href="https://support.google.com/analytics/answer/10285841" target="_blank" rel="noopener noreferrer" className="text-rose-600 underline underline-offset-2">
+              Google Analytics data disclosures
+            </a>,{" "}
+            <a href="https://learn.microsoft.com/en-us/clarity/mobile-sdk/clarity-sdk-masking" target="_blank" rel="noopener noreferrer" className="text-rose-600 underline underline-offset-2">
+              Microsoft Clarity masking
+            </a>,{" "}
+            <a href="https://www.facebook.com/legal/technology_terms" target="_blank" rel="noopener noreferrer" className="text-rose-600 underline underline-offset-2">
+              Meta Business Tools terms
+            </a>, and{" "}
+            <a href="https://ads.tiktok.com/i18n/official/policy/business-products-terms" target="_blank" rel="noopener noreferrer" className="text-rose-600 underline underline-offset-2">
+              TikTok Business Products Data Terms
+            </a>.
+          </p>
           <p>
             <strong>In version 1.2.8,</strong> the Microsoft Clarity, TikTok Business, and Meta/Facebook
             SDKs have been removed, Firebase Analytics collection is deactivated, and Cora&apos;s
@@ -183,15 +229,17 @@ export default function CoraPrivacyPolicy() {
             changes do not disable telemetry in older installations.
           </p>
           <p>
-            Firebase AI and <strong>Firebase App Check</strong> remain in use. App Check may request
+            Firebase AI remains in use in both versions. <strong>Version 1.2.8 adds Firebase App Check</strong>,
+            {" "}which may request
             app and device verification material through Apple App Attest or DeviceCheck. Google
             and Apple process verification tokens, attestation material, and technical request
             metadata to protect access and prevent abuse. Firebase AI Logic and App Check may also
             process SDK and Swift versions, model names, app identifiers and versions, and platform,
             device-model and OS metadata for service operation, diagnostics, and SDK adoption metrics.
-            These provider diagnostics remain separate from the optional analytics disabled in this
-            release. Firebase states that its user-agent data is not linked to a user or device
-            identifier; provider terms govern processing and retention. See{" "}
+            These provider diagnostics remain separate from optional analytics. Firebase states that
+            its technical user-agent data is not linked to a user or device identifier. That statement
+            is specific to this technical metadata, rather than the assigned analytics ID and associated
+            1.2.7 events described above. Provider terms govern processing and retention. See{" "}
             <a href="https://firebase.google.com/docs/ios/app-store-data-collection" target="_blank" rel="noopener noreferrer" className="text-rose-600 underline underline-offset-2">
               Firebase&apos;s SDK data disclosures
             </a>.
@@ -209,12 +257,13 @@ export default function CoraPrivacyPolicy() {
           </p>
 
           {/* 7 */}
-          <h2>7. Advertising in Version 1.2.8</h2>
+          <h2>7. Advertising &amp; Version Changes</h2>
           <p>
-            Cora does not display advertisements. Version 1.2.8 removes the optional advertising and
-            social-media SDKs identified above and does not send app events through them. Granting
-            AI sharing permission does not turn those SDKs or Firebase Analytics back on. We do not
-            sell your data.
+            Cora does not display advertisements. Version 1.2.7 includes the app-event and attribution
+            SDKs described above. Version 1.2.8 removes those optional advertising and social-media
+            SDKs and does not send app events through them. Granting AI sharing permission in 1.2.8
+            does not turn those SDKs or Firebase Analytics back on. Installing an update does not
+            recall information previously sent by an older version.
           </p>
 
           {/* 8 */}
@@ -246,14 +295,15 @@ export default function CoraPrivacyPolicy() {
             <li>View your tracking records within the app</li>
             <li>Delete app-managed records through Settings &gt; Delete All Data, subject to the separate provider retention described above</li>
             <li>Export a PDF report of selected tracking records</li>
-            <li>Turn off AI Data Sharing in Settings and continue manual logging</li>
+            <li>In version 1.2.8, turn off AI Data Sharing in Settings and continue manual logging; version 1.2.7 does not have this updated control</li>
             <li>Disable iCloud sync (iOS Settings &gt; iCloud)</li>
           </ul>
 
           {/* 11 */}
           <h2>11. Changes to This Policy</h2>
           <p>
-            We will update this notice when the described practices change. Version 1.2.8 presents
+            We will update this notice when the described practices change. This draft documents
+            the reviewed 1.2.7 data paths and the changes proposed for 1.2.8. Version 1.2.8 presents
             an updated AI-sharing notice and asks for fresh permission before AI requests. The owner
             must approve this review draft and its effective date before it becomes the published policy.
           </p>
